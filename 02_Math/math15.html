@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>15번 원문 vs 변형 - 논리 구조 대응표</title>
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root{
+      --text:#111;
+      --muted:#666;
+      --border:#222;
+      --bg:#fff;
+      --soft:#f5f6f8;
+      --accent:#0b57d0;
+    }
+    body{
+      margin:0; background:#f3f4f6; color:var(--text);
+      font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,Arial,sans-serif;
+      line-height:1.7;
+    }
+    .page{
+      width:min(210mm, 1040px);
+      margin:16px auto;
+      background:var(--bg);
+      box-shadow:0 8px 24px rgba(0,0,0,.08);
+      padding:18mm;
+      box-sizing:border-box;
+    }
+    h1{ font-size:20px; margin:0 0 10px 0; text-align:center; }
+    .meta{ color:var(--muted); font-size:13px; margin-bottom:16px; }
+    h2{ font-size:16px; margin:22px 0 10px; }
+    p, li{ font-size:14.5px; margin:8px 0; }
+    .box{
+      border:1.2px solid var(--border);
+      padding:12px 14px;
+      margin:12px 0;
+      background:#fff;
+    }
+    .box-title{
+      font-weight:700; margin-bottom:8px;
+    }
+    .warn{
+      background: #fff7ed;
+      border: 1px solid #c2410c;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      margin: 12px 0;
+    }
+    .table-wrap{
+      overflow-x:auto;
+      border:1.2px solid var(--border);
+      background:#fff;
+    }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      min-width: 860px;
+    }
+    th, td{
+      border-bottom:1px solid #ddd;
+      border-right:1px solid #ddd;
+      padding:10px 10px;
+      vertical-align:top;
+      font-size:14px;
+    }
+    th{
+      background:var(--soft);
+      text-align:left;
+      font-weight:700;
+    }
+    tr:last-child td{ border-bottom:none; }
+    td:last-child, th:last-child{ border-right:none; }
+    code.inline{
+      background:var(--soft);
+      padding:1px 6px;
+      border-radius:6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.92em;
+    }
+    .kbd{
+      display:inline-block;
+      padding:1px 6px;
+      border:1px solid #aaa;
+      border-bottom-width:2px;
+      border-radius:6px;
+      font-size: 12.5px;
+      background:#fff;
+    }
+    .footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:12px;
+      text-align:right;
+    }
+
+    /* Print (A4) */
+    @page { size: A4; margin: 0; }
+    @media print{
+      body{ background:#fff; }
+      .page{ margin:0; width:210mm; min-height:297mm; box-shadow:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <h1>15번 원문 vs 변형 — 논리 구조 대응표</h1>
+    <div class="meta">
+      기준 시각: 2026-02-11<br/>
+      원문 출처: SN RAG (OCR_TEXT) — <b>고3 2022.07.06 교육청 학력평가(미적분) 15번</b><br/>
+      ※ 대표님께서 “작년 공통 15번”이라고 부르신 것과 달리, RAG로 확인되는 ‘절댓값/미분가능 개수’ 구조의 원문 앵커는 위 문항입니다.
+    </div>
+
+    <div class="warn">
+      <b>주의(데이터 무결성)</b><br/>
+      아래 ‘원문 전문’은 RAG OCR 전사본을 그대로 정리한 것입니다. 이후 비교/분석은 이 전사본을 근거로 합니다.
+    </div>
+
+    <h2>1) 원문(기출) 전문</h2>
+    <div class="box">
+      <div class="box-title">[고3 2022.07.06 교육청 학력평가(미적분) 15번 · 4점] (전사 전문)</div>
+
+      <p>
+        15. 최고차항의 계수가 1인 이차함수 \( f(x) \)에 대하여 함수 \( g(x) \)를
+      </p>
+
+      <p>
+        \[
+        g(x)=
+        \begin{cases}
+        f(x+2) & (x<0)\\
+        \displaystyle \int_{0}^{x} t f(t)\,dt & (x\ge 0)
+        \end{cases}
+        \]
+      </p>
+
+      <p>
+        로 정의한다. \( g(x) \)는 실수 전체에서 미분가능하다.
+      </p>
+
+      <p>
+        실수 \(a\)에 대하여 함수 \( h(x) \)를
+        \[
+        h(x)=|g(x)-g(a)|
+        \]
+        로 정의한다.
+      </p>
+
+      <p>
+        라 할 때, 함수 \( h(x) \)가 \(x=k\)에서 미분가능하지 않은 실수 \(k\)의 개수가 1이 되도록 하는
+        모든 \(a\)의 값의 곱은? \([4점]\)
+      </p>
+
+      <p>
+        (선택지) 1 \( -\frac{4\sqrt{3}}{3} \) &nbsp;&nbsp;
+        2 \( -\frac{7\sqrt{3}}{6} \) &nbsp;&nbsp;
+        3 \( -\sqrt{3} \) &nbsp;&nbsp;
+        4 \( -\frac{5\sqrt{3}}{6} \) &nbsp;&nbsp;
+        5 \( -\frac{2\sqrt{3}}{3} \)
+      </p>
+    </div>
+
+    <h2>2) 변형(제가 만든 15번) 전문</h2>
+    <div class="box">
+      <div class="box-title">[15번 변형 · 최댓값 버전] (전문)</div>
+
+      <p>실수 전체의 집합에서 정의된 함수 \( f(x) \)가 다음과 같다.</p>
+      <p>
+        \[
+        f(x)=\begin{cases}
+        -(x+1)(x^2+ax+b) & (x<1)\\
+        2x-k & (x\ge 1)
+        \end{cases}
+        \]
+      </p>
+
+      <p>
+        함수
+        \[
+        g(x)=\int_{1}^{x} f(t)\,dt
+        \]
+        에 대하여 다음 조건을 만족시키는 정수 \(a,b\)와 자연수 \(k\)에 대하여,
+        \(a^2+b^2+k^2\)의 최댓값을 구하시오.
+      </p>
+
+      <div class="box" style="background:var(--soft); border-color:#bbb;">
+        <div class="box-title">&lt;조건&gt;</div>
+        <p>(가) 함수 \( g(x) \)는 실수 전체의 집합에서 미분가능하지 않은 점이 오직 1개 존재한다.</p>
+        <p>(나) 함수 \( g(x) \)는 극값을 갖지 않는다.</p>
+        <p>(다) 정수 \(a,b\)는 \( |a|\le 2 \), \( |b|\le 2 \)를 만족한다.</p>
+      </div>
+    </div>
+
+    <h2>3) 논리 구조 1:1 대응표 (원문 ↔ 변형)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">구조 요소(뼈대)</th>
+            <th style="width:39%;">원문(2022.07 교육청 15번)</th>
+            <th style="width:39%;">변형(이번 15번)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>① ‘새 함수’의 정의 방식</b></td>
+            <td>
+              \(g(x)\) 자체가 <b>조각정의</b>:<br/>
+              왼쪽은 <code class="inline">평행이동된 f</code>, 오른쪽은 <code class="inline">적분</code>.
+              <br/><br/>
+              이후 \(h(x)=|g(x)-g(a)|\)로 <b>절댓값(첨점 발생 장치)</b>를 추가.
+            </td>
+            <td>
+              \(f(x)\)가 <b>조각정의</b>이고,<br/>
+              \(g(x)=\int_1^x f(t)\,dt\)로 <b>적분을 통해 새 함수</b>를 만듦.
+              <br/><br/>
+              (원문이 “절댓값”을 썼다면, 변형은 “적분으로 만든 g의 미분/극값 조건”으로 변별 장치를 만듦.)
+            </td>
+          </tr>
+
+          <tr>
+            <td><b>② 핵심 번역 규칙</b><br/>(미분가능/극값 조건의 변환)</td>
+            <td>
+              <b>핵심 번역</b>:<br/>
+              - \(g\)가 전체에서 미분가능 \(\Rightarrow\) 경계점 \(x=0\)에서 <b>연속 + 좌우미분 일치</b>로
+              \(f\)에 제약 발생.<br/>
+              - \(h(x)=|u(x)|\) 형태에서 “미분불능점 개수”는 결국
+              <b>\(u(x)=0\)이 되는 지점</b>과 그곳에서의 <b>\(u'(x)\neq 0\)</b> 여부로 판정.
+            </td>
+            <td>
+              <b>핵심 번역</b>:<br/>
+              - (가) “\(g\)의 미분불능점 1개” \(\Rightarrow\) 조각 경계 \(x=1\)에서
+              <b>좌우 도함수(= \(f\)) 불일치</b>를 강제:
+              \(f(1^-)\neq f(1^+)\).<br/>
+              - (나) “\(g\) 극값 없음” \(\Rightarrow\)
+              \(g'(x)=f(x)\)의 <b>부호변화 금지</b>.
+            </td>
+          </tr>
+
+          <tr>
+            <td><b>③ ‘특이점 후보’가 소수로 제한되는 구조</b></td>
+            <td>
+              특이점 후보가 구조적으로 제한됨:<br/>
+              - \(g\)의 접합점 \(x=0\)<br/>
+              - \(h\)의 절댓값 내부 \(g(x)-g(a)=0\)의 해들
+              (즉 \(g(x)=g(a)\)의 해)
+            </td>
+            <td>
+              특이점 후보가 구조적으로 제한됨:<br/>
+              - \(f\)의 접합점 \(x=1\) (여기서만 \(g\) 미분불능 가능)<br/>
+              - \(g\)의 극값 후보는 \(f(x)=0\)에서 생기므로,
+              결국 \(f\)의 영점(특히 \(-1\), \(k/2\) 등)이 핵심 후보
+            </td>
+          </tr>
+
+          <tr>
+            <td><b>④ “개수/1개” 조건의 핵심 역할</b></td>
+            <td>
+              문제의 타겟은 “\(h\)의 미분불능점 개수 = 1”이며,<br/>
+              이는 <b>\(g(x)=g(a)\)</b>의 해들 중에서
+              “미분불능을 유발하는 해(대개 \(g'(x)\neq 0\))”가 정확히 1개가 되도록
+              \(a\)를 고르는 문제입니다.
+            </td>
+            <td>
+              “\(g\)의 미분불능점이 오직 1개” \(\Rightarrow\)
+              <b>경계점(1)에서만 꺾이게 만들고</b>
+              다른 곳에서는 꺾임이 생기지 않도록 설계.<br/>
+              또한 “극값 없음” \(\Rightarrow\)
+              <b>증가/감소 전환(= \(f\) 부호변화)을 원천 차단</b>.
+            </td>
+          </tr>
+
+          <tr>
+            <td><b>⑤ 부호변화/첨점 제어에 쓰는 전형 장치</b></td>
+            <td>
+              절댓값은 \(u(x)=0\)에서 기본적으로 첨점을 만들 수 있으므로,<br/>
+              “첨점이 <b>너무 많이</b> 생기지 않게” 하려면
+              \(u(x)=g(x)-g(a)\)의 <b>해의 개수/성질</b>을 통제해야 합니다.
+            </td>
+            <td>
+              \(g\)의 극값을 막기 위해 \(f=g'\)의 부호변화를 막아야 하므로,<br/>
+              영점에서 “그냥 지나가면” 부호가 바뀌기 쉽고,<br/>
+              그래서 전형적으로 <b>중근(제곱 인자)</b> 또는
+              <b>영점을 구간 밖으로 이동</b>시키는 방식으로 통제합니다.
+            </td>
+          </tr>
+
+          <tr>
+            <td><b>⑥ 마지막 ‘답의 형태’는 다르지만, 마무리 엔진은 동일</b></td>
+            <td>
+              원문은 “모든 \(a\)의 곱”을 묻는 확정값 형태(객관식)입니다.<br/>
+              즉, 조건을 만족하는 \(a\)를 <b>유한 개로 닫는 설계</b>가 들어 있습니다.
+            </td>
+            <td>
+              변형은 대표님 피드백대로 “개수” 대신
+              \(a^2+b^2+k^2\) <b>최댓값</b>을 묻는 확정값 형태로 닫았습니다.<br/>
+              (조건 만족 해를 유한하게 만든 뒤, 그 중 최대를 택하는 구조)
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4) 한 줄 결론(대표님 질문에 대한 답)</h2>
+    <div class="box">
+      <p>
+        두 문항이 닮은 점은 “표면 소재(식 모양)”가 아니라,
+        <b>미분가능/극값/절댓값</b> 같은 조건을
+        <b>‘도함수/경계점/부호변화/영점(중근)’ 조건으로 번역해</b>
+        해의 개수를 정밀하게 제어하는 <b>풀이 엔진(논리 뼈대)</b>가 같다는 데 있습니다.
+      </p>
+      <p style="margin-top:10px; color:var(--muted); font-size:13.5px;">
+        원하시면 다음 단계로, 위 대응표를 바탕으로
+        “원문에서 실제로 어떤 줄이 변형의 어떤 조건으로 ‘치환’되었는지”를
+        문장 단위로 더 촘촘하게(문장-대응) 정리해 드리겠습니다.
+      </p>
+    </div>
+
+    <div class="footer">
+      Generated HTML | KaTeX Auto-render enabled | 2026-02-11
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      renderMathInElement(document.body, {
+        delimiters: [
+          {left: "$$", right: "$$", display: true},
+          {left: "\\[", right: "\\]", display: true},
+          {left: "$", right: "$", display: false},
+          {left: "\\(", right: "\\)", display: false}
+        ],
+        throwOnError: false
+      });
+    });
+  </script>
+</body>
+</html>

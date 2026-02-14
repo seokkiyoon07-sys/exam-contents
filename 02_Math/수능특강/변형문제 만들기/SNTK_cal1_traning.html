@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CSAT Math Exam - Page 1 Template</title>
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    /* =========================
+      CONFIG (여기만 바꿔서 재사용)
+    ========================== */
+    :root{
+      --exam-title: "2027학년도 대학수학능력시험 모의평가 문제지";
+      --subject-big: "수학 영역";
+      --session-pill: "제 2 교시";
+      --variant-pill: "홀수형";
+      --page-no: "1";
+      --page-total: "20";
+
+      /* 8절지 (수능 전용 규격) */
+      --paper-w: 272mm;
+      --paper-h: 394mm;
+
+      /* 여백(대략) */
+      --pad-x: 15mm;
+      --pad-top: 18mm;
+      --pad-bottom: 15mm;
+
+      /* 2단 구성 */
+      --col-gap: 3mm; /* 칼럼 간격 최소화 - 세로 구분선에 밀착 */
+      --divider-w: 0.4mm; /* 세로 구분선 더 얇게 */
+
+      /* 선 두께 */
+      --rule-thick: 0.5mm; /* 헤더 하단 가로선 */
+      --rule-thin: 0.3mm;
+
+      /* 폰트 */
+      --font-sans: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+      --font-serif: "Batang", "BatangChe", "AppleMyungjo", "NanumMyeongjo", "Noto Serif KR", serif; /* 명조: 바탕체 우선 */
+      --font-title: "Batang", "BatangChe", "AppleMyungjo", "NanumMyeongjo", serif; /* 제목용 굵은 명조 */
+    }
+
+    /* =========================
+      PRINT
+    ========================== */
+    @page {
+      size: 272mm 394mm;
+      margin: 0;
+    }
+    @media print {
+      html { min-height: 0; }
+      body {
+        background: #fff;
+        margin: 0;
+        padding: 0;
+        gap: 0;
+        display: block;
+        min-height: 0;
+      }
+      .paper {
+        box-shadow: none;
+        margin: 0;
+        page-break-after: always;
+        page-break-inside: avoid;
+        break-after: page;
+        break-inside: avoid;
+      }
+      .paper:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      /* 배경색/이미지 강제 인쇄 (세로 구분선 등) */
+      .divider,
+      .footer-box:before {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+
+    /* =========================
+      BASE
+    ========================== */
+    html, body {
+      min-height: 100%;
+      background: #f3f3f3;
+    }
+    body{
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16mm;
+      padding: 10mm 0;
+      font-family: var(--font-serif);
+      color: #000;
+    }
+
+    .paper{
+      width: var(--paper-w);
+      height: var(--paper-h);
+      background: #fff;
+      box-sizing: border-box;
+      padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,.12);
+      overflow: hidden;
+    }
+
+    /* =========================
+      HEADER (상단 타이틀)
+    ========================== */
+    /* 최상단: 시험명 + 우상단 쪽번호 */
+    .topline{
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+      margin-bottom: 4mm;
+    }
+    .exam-title{
+      font-family: "SM디나루", "신명디나루", "Noto Sans KR", "Pretendard", var(--font-sans); /* 신명디나루 */
+      font-size: 19pt; /* 18~20pt 범위 */
+      font-weight: 550; /* 500~600 중간 */
+      text-align: center;
+      line-height: 1.1;
+      letter-spacing: -0.03em; /* -0.02~-0.04em 범위 */
+      white-space: nowrap;
+      transform: translateX(16mm) scaleX(0.98); /* 장평 98% */
+    }
+    .page-number-top{
+      font-family: var(--font-serif); /* 명조체 */
+      font-size: 28pt;
+      font-weight: 800; /* 더 굵게 */
+      justify-self: end;
+      letter-spacing: -0.02em;
+      transform: scaleX(0.95); /* 장평 95% */
+    }
+
+    /* 히어로 영역: 제1교시 / 수학영역 / 홀수형 */
+    .hero{
+      margin-top: 5mm; /* 더 줄임 */
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12mm;
+    }
+    .pill{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: var(--rule-thin) solid #000;
+      border-radius: 999px;
+      padding: 2.8mm 8mm 2.6mm;
+      font-family: "HY경명조", "한양경명조", var(--font-serif); /* 한양경명조 */
+      font-size: 16pt;
+      font-weight: 700; /* 더 굵게 */
+      line-height: 1;
+      width: max-content;
+      letter-spacing: -0.05em; /* 자간 -5% */
+      transform: scaleX(0.95); /* 장평 95% */
+    }
+    .subject-big{
+      font-family: "HY견명조", "한양견명조", "Noto Sans KR", "Pretendard", var(--font-sans); /* 한양견명조 */
+      font-size: 50pt; /* 46~54pt 범위 */
+      font-weight: normal;
+      text-align: center;
+      line-height: 1.0;
+      letter-spacing: 0.02em; /* 글자 간격 최소화 */
+      transform: scaleX(0.98); /* 장평 98% - 살짝 눌린 느낌 */
+      position: relative;
+      left: -2mm; /* 세로 구분선 기준 중앙 미세 조정 */
+    }
+    .variant{
+      border: var(--rule-thin) solid #000;
+      border-radius: 3mm;
+      padding: 3mm 8mm 2.8mm;
+      font-family: var(--font-serif); /* 명조체 */
+      font-size: 18pt;
+      font-weight: 800; /* 더 굵게 */
+      justify-self: end;
+      letter-spacing: -0.05em; /* 자간 -5% */
+      transform: scaleX(0.95); /* 장평 95% */
+    }
+
+    .header-rule{
+      margin-top: 3mm; /* 더 줄임 - 구분선을 제목 쪽으로 더 올림 */
+      border: 0;
+      border-top: var(--rule-thick) solid #000;
+    }
+
+    /* =========================
+      TWO COLUMN BODY
+    ========================== */
+    .body{
+      margin-top: 0mm;
+      height: calc(100% - 64mm); /* 본문 영역 확장 - 세로 구분선을 페이지 번호까지 연장 */
+      display: grid;
+      grid-template-columns: 1fr var(--divider-w) 1fr;
+      column-gap: var(--col-gap);
+      position: relative;
+      padding-top: 0mm;
+    }
+    .divider{
+      background: #000;
+      height: 100%; /* 페이지 끝까지 */
+      margin-top: 0; /* 상단부터 시작 */
+      justify-self: center;
+      width: var(--divider-w);
+    }
+
+    .col{
+      padding-top: 4mm;
+      padding-left: 0; /* 좌측 패딩 제거 */
+      padding-right: 0; /* 우측 패딩 제거 */
+      font-size: 11.5pt; /* 신명중명조 11.5pt 재현 관행 */
+      line-height: 1.55; /* 줄간격 줄임 (155%) */
+      letter-spacing: -0.06em; /* 자간 더 좁힘 (-6%) */
+      transform: scaleX(0.94); /* 장평 더 좁힘 (94%) */
+    }
+    .col.right{
+      /* 첫 장 오른쪽은 비어 있음 */
+    }
+
+    /* =========================
+      LEFT CONTENT (문항 영역 샘플)
+    ========================== */
+    /* 독서 지문 제목: [1~3] 다음 글을 읽고... */
+    .range-instruction{
+      font-family: var(--font-sans);
+      font-size: 12pt; /* 본문보다 0.5pt 크게 */
+      font-weight: 600;
+      margin: 0 0 4mm;
+      padding: 0;
+      border: none;
+      letter-spacing: -0.05em;
+      transform: scaleX(0.95);
+      line-height: 1.4;
+      word-break: keep-all; /* 단어 단위 줄바꿈 */
+    }
+
+    /* 독서 지문 본문 (박스 안에) */
+    .passage{
+      font-family: var(--font-serif);
+      font-size: 11.5pt;
+      line-height: 1.5; /* 줄간격 줄임 (150%) */
+      letter-spacing: -0.06em; /* 자간 더 좁힘 (-6%) */
+      transform: scaleX(0.94); /* 장평 더 좁힘 (94%) */
+      margin-bottom: 8mm;
+      margin-left: 0; /* 좌측 마진 제거 */
+      margin-right: 0; /* 우측 마진 제거 */
+      border: var(--rule-thin) solid #000; /* 지문 박스 */
+      padding: 4mm 3mm 3.5mm; /* 좌우 여백 3mm - 가독성 확보 */
+      box-sizing: border-box;
+      width: 100%; /* 박스 너비 최대화 */
+      word-break: keep-all; /* 단어 단위 줄바꿈 */
+    }
+    .passage p{
+      margin: 0 0 3.5mm 0; /* 문단 간 간격 줄임 */
+      text-indent: 0; /* 들여쓰기 없음 */
+    }
+    .passage p:last-child{
+      margin-bottom: 0;
+    }
+
+    .topic-box{
+      border: var(--rule-thin) solid #000;
+      height: 14mm;
+      display: grid;
+      place-items: center;
+      margin: 0 0 7mm;
+      font-family: var(--font-serif);
+      font-size: 14pt;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      transform: scaleX(0.95);
+    }
+
+    .q{
+      margin: 6mm 0 9mm;
+    }
+    .q-title{
+      font-family: var(--font-serif);
+      font-size: 12pt; /* 본문보다 0.5pt 크게 */
+      font-weight: normal;
+      margin-bottom: 3.5mm;
+      letter-spacing: -0.05em;
+      transform: scaleX(0.95);
+      line-height: 1.4;
+      word-break: keep-all; /* 단어 단위 줄바꿈 */
+    }
+    .q-title .num{
+      font-family: var(--font-serif);
+      font-weight: normal;
+      margin-right: 2mm;
+    }
+    .q-prompt{
+      font-family: var(--font-serif);
+      font-size: 11.5pt;
+      line-height: 1.65;
+      margin-bottom: 3.5mm;
+      letter-spacing: -0.05em;
+      transform: scaleX(0.95);
+    }
+
+    .choices{
+      margin: 0;
+      padding-left: 0;
+      list-style: none;
+      display: grid;
+      row-gap: 2mm; /* 선지 간 간격 줄임 */
+    }
+    .choices li{
+      font-family: var(--font-serif);
+      font-size: 11.5pt;
+      line-height: 1.3; /* 선지 줄간격 더 빽빽하게 */
+      letter-spacing: -0.06em; /* 자간 더 좁힘 */
+      transform: scaleX(0.94); /* 장평 더 좁힘 */
+      display: flex;
+      align-items: flex-start;
+      word-break: keep-all; /* 단어 단위 줄바꿈 */
+    }
+    .choices li .choice-num{
+      font-family: "HY신명조", "한양신명조", var(--font-serif); /* 한양신명조 */
+      margin-right: 1.5mm;
+      flex-shrink: 0;
+    }
+
+    /* 표/그래프 자료 (독서 기술지문용) */
+    .data-table{
+      border: var(--rule-thin) solid #000;
+      margin: 5mm 0;
+      padding: 4mm;
+      font-family: var(--font-sans);
+      font-size: 11pt; /* 본문보다 0.5pt 작게 */
+      letter-spacing: -0.05em;
+      transform: scaleX(0.95);
+      line-height: 1.5;
+    }
+
+    .viewbox-wrap{
+      margin: 7mm 0 6mm; /* 문제와 보기 사이 간격 늘림 */
+      position: relative;
+    }
+    .viewbox-label{
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translate(-50%, -50%) scaleX(0.95);
+      padding: 0 0.5mm;
+      background: #fff;
+      z-index: 1;
+      font-family: var(--font-serif);
+      font-size: 11.5pt;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      white-space: nowrap;
+    }
+    .viewbox{
+      border: var(--rule-thin) solid #000;
+      padding: 5mm 5mm 4.5mm; /* 보기 박스 여백 줄임 */
+      box-sizing: border-box;
+      font-family: var(--font-serif);
+      font-size: 11.5pt;
+      line-height: 1.5; /* 줄간격 줄임 */
+      letter-spacing: -0.06em; /* 자간 더 좁힘 */
+      transform: scaleX(0.94); /* 장평 더 좁힘 */
+      word-break: keep-all; /* 단어 단위 줄바꿈 */
+    }
+
+    .viewbox.small{
+      height: 32mm;
+      font-size: 11.5pt;
+      padding: 4mm 4mm 3.5mm; /* small 보기도 여백 줄임 */
+    }
+
+    /* 보기 내부 텍스트 */
+    .viewbox p{
+      margin: 0;
+    }
+    .viewbox .klist{
+      margin-top: 2.5mm;
+      display: grid;
+      row-gap: 3.5mm;
+    }
+    .viewbox .klist p{
+      padding-left: 5mm;
+      text-indent: -5mm;
+    }
+
+    /* =========================
+      FOOTER (1/20 대각 박스)
+    ========================== */
+    .footer-box{
+      position: absolute;
+      left: 50%;
+      bottom: 12mm;
+      transform: translateX(-50%);
+      width: 22mm;
+      height: 13mm;
+      border: var(--rule-thin) solid #000;
+      box-sizing: border-box;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      background: #fff;
+    }
+    .footer-box:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(to bottom right,
+          transparent calc(50% - 0.35mm),
+          #000 calc(50% - 0.35mm),
+          #000 calc(50% + 0.35mm),
+          transparent calc(50% + 0.35mm));
+      pointer-events:none;
+      opacity: 1;
+    }
+    .footer-box .a{
+      position:absolute;
+      left: 4.5mm;
+      top: 2.2mm;
+      font-size: 15pt;
+      font-weight: 600;
+      letter-spacing: -0.05em;
+      transform: scaleX(0.95);
+    }
+    .footer-box .b{
+      position:absolute;
+      right: 3.8mm;
+      bottom: 1.5mm;
+      font-size: 15pt;
+      font-weight: 600;
+      letter-spacing: -0.05em;
+      transform: scaleX(0.95);
+    }
+    /* =========================
+      해설 페이지 전용
+    ========================== */
+    .sol-header{
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: 16pt;
+      font-weight: 700;
+      margin-bottom: 5mm;
+      padding-bottom: 3mm;
+      border-bottom: var(--rule-thick) solid #000;
+    }
+    .sol-section{
+      font-family: var(--font-sans);
+      font-size: 10.5pt;
+      font-weight: 700;
+      margin: 4mm 0 2mm;
+      padding-left: 1mm;
+    }
+    .sol-text{
+      font-family: var(--font-serif);
+      font-size: 10pt;
+      line-height: 1.55;
+      margin: 1.5mm 0;
+      word-break: keep-all;
+    }
+    .sol-box{
+      border: var(--rule-thin) solid #000;
+      padding: 3mm 3.5mm;
+      margin: 2.5mm 0;
+      font-size: 10pt;
+      line-height: 1.5;
+    }
+    .sol-answer{
+      border: 1.5px solid #000;
+      padding: 3mm 4mm;
+      margin: 4mm 0 2mm;
+      font-family: var(--font-sans);
+      font-size: 11pt;
+      font-weight: 700;
+      text-align: center;
+    }
+    .sol-list{
+      margin: 1.5mm 0 1.5mm 4mm;
+      padding-left: 3mm;
+      font-size: 10pt;
+      line-height: 1.5;
+    }
+    .sol-list li{
+      margin: 1mm 0;
+    }
+    .sol-table{
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2.5mm 0;
+      font-size: 9pt;
+    }
+    .sol-table th, .sol-table td{
+      border: var(--rule-thin) solid #000;
+      padding: 1.5mm 2mm;
+      text-align: center;
+    }
+    .sol-table th{
+      font-weight: 700;
+      background: #f5f5f5;
+    }
+    .sol-math{
+      margin: 2mm 0;
+      text-align: center;
+    }
+    /* 해설 페이지 body 높이 (헤더가 작으므로 별도 계산) */
+    .paper-sol .body{
+      height: calc(100% - 22mm);
+    }
+  </style>
+</head>
+
+<body>
+  <main class="paper" aria-label="Math exam first page template">
+
+    <!-- 최상단: 시험명 중앙 + 우상단 쪽번호 -->
+    <section class="topline">
+      <div class="exam-title" id="examTitle"></div>
+      <div class="page-number-top" id="pageNoTop"></div>
+    </section>
+
+    <!-- 히어로: 제1교시 / 국어영역 / 홀수형 -->
+    <section class="hero" aria-label="header hero">
+      <div>
+        <span class="pill" id="sessionPill"></span>
+      </div>
+
+      <div class="subject-big" id="subjectBig"></div>
+
+      <div style="text-align:right;">
+        <span class="pill variant" id="variantPill"></span>
+      </div>
+    </section>
+
+    <hr class="header-rule" />
+
+    <!-- 본문 2단 -->
+    <section class="body" aria-label="two column body">
+      <div class="col left">
+        <p class="sol-text" style="text-align: left; margin-bottom: 1mm; font-size: 9pt; color: #555;">[26011-0015] 2027 수능특강 Level.3 실력완성 (미적분) 3개 개념 혼합 변형</p>
+        <!-- 원문 문항 -->
+        <article class="q">
+          <div class="q-title"><span class="num">22.</span>자연수 \(n\)에 대하여 함수 \(f(x)=x^3-3n^2x\)의 그래프 위의 점 \(P_n(2n,\,2n^3)\)에서의 접선을 \(l\)이라 하자.
+직선 \(l\)이 \(x\)축, \(y\)축과 만나는 점을 각각 \(A,\,B\)라 하고, 삼각형 \(OAB\)의 내접원의 반지름의 길이를 \(r_n\)이라 하자.
+또한, 직선 \(l\)이 곡선 \(y=f(x)\)와 만나는 점 중 \(P_n\)이 아닌 점을 \(C\), 점 \(C\)의 \(x\)좌표를 \(c_n\)이라 하자.
+\[
+  \lim_{n \to \infty}\frac{r_n}{c_n}
+\]
+의 값은? (단, \(O\)는 원점이다.)</div>
+
+          <ul class="choices" style="grid-template-columns: repeat(5, 1fr); justify-items: center; margin-top: 5mm;">
+            <li><span class="choice-num">①</span>&nbsp;\(-\dfrac{2}{9}\)</li>
+            <li><span class="choice-num">②</span>&nbsp;\(-\dfrac{1}{4}\)</li>
+            <li><span class="choice-num">③</span>&nbsp;\(-\dfrac{2}{7}\)</li>
+            <li><span class="choice-num">④</span>&nbsp;\(-\dfrac{5}{18}\)</li>
+            <li><span class="choice-num">⑤</span>&nbsp;\(-\dfrac{1}{3}\)</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <!-- 오른쪽 컬럼 -->
+      <div class="col right">
+        <article class="q" style="margin-top: 2mm;">
+          <div class="q-title"><span class="num" style="color: #009900; font-weight: bold;">[변형]</span>자연수 \(n\)에 대하여 함수 \(f_n(x)=x^2-2nx\)의 그래프 위의 점
+\[
+  P_n\left(n+\frac1n,\ f_n\left(n+\frac1n\right)\right)
+\]
+에서의 접선을 \(l_n\)이라 하자. 직선 \(l_n\)이 \(x\)축, \(y\)축과 만나는 점을 각각
+\(A_n,\,B_n\)이라 하고, \(x\)축 위의 점 \(C_n\)을 \(\overline{A_nC_n}=\overline{B_nC_n}\)가 되도록 잡는다.
+점 \(C_n\)의 \(x\)좌표를 \(a_n\), 삼각형 \(A_nB_nC_n\)의 외접원의 반지름의 길이를 \(R_n\)이라 할 때,
+\[
+  \lim_{n\to\infty} n^2\left(\frac{R_n}{n a_n}-\frac14\right)
+\]
+의 값은?</div>
+
+          <ul class="choices" style="grid-template-columns: repeat(5, 1fr); justify-items: center; margin-top: 5mm;">
+            <li><span class="choice-num">①</span>&nbsp;\(2\)</li>
+            <li><span class="choice-num">②</span>&nbsp;\(\dfrac52\)</li>
+            <li><span class="choice-num">③</span>&nbsp;\(3\)</li>
+            <li><span class="choice-num">④</span>&nbsp;\(\dfrac72\)</li>
+            <li><span class="choice-num">⑤</span>&nbsp;\(4\)</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 저작권 표시 -->
+    <div style="position: absolute; right: var(--pad-x); bottom: 14mm; font-size: 9pt; color: #1a6dcc; font-family: var(--font-sans);">
+      본 문제의 저작권은 SN고요의숲 독학재수학원에 있습니다
+    </div>
+
+    <!-- 하단 1/20 박스 -->
+    <div class="footer-box" aria-label="page count box">
+      <span class="a" id="pageNoBottom"></span>
+      <span class="b" id="pageTotalBottom"></span>
+    </div>
+  </main>
+
+
+  <script>
+    // CONFIG 반영 (JS로 텍스트 세팅)
+    const root = getComputedStyle(document.documentElement);
+
+    const examTitle = root.getPropertyValue('--exam-title').trim().replace(/^"|"$/g,'');
+    const subjectBig = root.getPropertyValue('--subject-big').trim().replace(/^"|"$/g,'');
+    const sessionPill = root.getPropertyValue('--session-pill').trim().replace(/^"|"$/g,'');
+    const variantPill = root.getPropertyValue('--variant-pill').trim().replace(/^"|"$/g,'');
+    const pageNo = root.getPropertyValue('--page-no').trim().replace(/^"|"$/g,'');
+    const pageTotal = root.getPropertyValue('--page-total').trim().replace(/^"|"$/g,'');
+
+    document.getElementById('examTitle').textContent = examTitle;
+    document.getElementById('subjectBig').textContent = subjectBig;
+    document.getElementById('sessionPill').textContent = sessionPill;
+    document.getElementById('variantPill').textContent = variantPill;
+
+    document.getElementById('pageNoTop').textContent = pageNo;
+    document.getElementById('pageNoBottom').textContent = pageNo;
+    document.getElementById('pageTotalBottom').textContent = pageTotal;
+
+    // KaTeX auto-render
+    document.addEventListener("DOMContentLoaded", function () {
+      renderMathInElement(document.body, {
+        delimiters: [
+          {left: "$$", right: "$$", display: true},
+          {left: "\\[", right: "\\]", display: true},
+          {left: "$", right: "$", display: false},
+          {left: "\\(", right: "\\)", display: false},
+        ],
+        throwOnError: false
+      });
+    });
+  </script>
+</body>
+</html>

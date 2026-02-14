@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CSAT Korean Exam - Page 1 Template</title>
+
+  <!-- (선택) 웹폰트: 온라인 환경에서만 로드됨. 오프라인이면 시스템 폰트로 대체 -->
+  <!--
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+  -->
+
+  <style>
+    /* =========================
+      CONFIG (여기만 바꿔서 재사용)
+    ========================== */
+    :root{
+      --exam-title: "2025학년도 대학수학능력시험 모의평가 문제지";
+      --subject-big: "국어 영역";
+      --session-pill: "제 1 교시";
+      --variant-pill: "홀수형";
+      --page-no: "1";
+      --page-total: "20";
+
+      /* 8절지 (수능 전용 규격) */
+      --paper-w: 272mm;
+      --paper-h: 394mm;
+
+      /* 여백(대략) */
+      --pad-x: 15mm;
+      --pad-top: 18mm;
+      --pad-bottom: 15mm;
+
+      /* 2단 구성 */
+      --col-gap: 3mm; /* 칼럼 간격 최소화 - 세로 구분선에 밀착 */
+      --divider-w: 0.4mm; /* 세로 구분선 더 얇게 */
+
+      /* 선 두께 */
+      --rule-thick: 0.5mm; /* 헤더 하단 가로선 */
+      --rule-thin: 0.3mm;
+
+      /* 폰트 */
+      --font-sans: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+      --font-serif: "Batang", "BatangChe", "AppleMyungjo", "NanumMyeongjo", "Noto Serif KR", serif; /* 명조: 바탕체 우선 */
+      --font-title: "Batang", "BatangChe", "AppleMyungjo", "NanumMyeongjo", serif; /* 제목용 굵은 명조 */
+    }
+
+    /* =========================
+      PRINT
+    ========================== */
+    @page {
+      size: 272mm 394mm;
+      margin: 0;
+    }
+    @media print {
+      body { background: #fff; }
+      .paper { box-shadow: none !important; margin: 0 !important; }
+    }
+
+    /* =========================
+      BASE
+    ========================== */
+    html, body {
+      height: 100%;
+      background: #f3f3f3;
+    }
+    body{
+      margin: 0;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      color: #000;
+    }
+
+    .paper{
+      width: var(--paper-w);
+      height: var(--paper-h);
+      background: #fff;
+      box-sizing: border-box;
+      padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,.12);
+      overflow: hidden;
+    }
+
+    /* =========================
+      HEADER (상단 타이틀)
+    ========================== */
+    /* 최상단: 시험명 + 우상단 쪽번호 */
+    .topline{
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+      margin-bottom: 4mm;
+    }
+    .exam-title{
+      font-family: "SM디나루", "신명디나루", "Noto Sans KR", "Pretendard", var(--font-sans); /* 신명디나루 */
+      font-size: 19pt; /* 18~20pt 범위 */
+      font-weight: 550; /* 500~600 중간 */
+      text-align: center;
+      line-height: 1.1;
+      letter-spacing: -0.03em; /* -0.02~-0.04em 범위 */
+      white-space: nowrap;
+      transform: translateX(16mm) scaleX(0.98); /* 장평 98% */
+    }
+    .page-number-top{
+      font-family: var(--font-serif); /* 명조체 */
+      font-size: 28pt;
+      font-weight: 800; /* 더 굵게 */
+      justify-self: end;
+      letter-spacing: -0.02em;
+      transform: scaleX(0.95); /* 장평 95% */
+    }
+
+    /* 히어로 영역: 제1교시 / 국어영역 / 홀수형 */
+    .hero{
+      margin-top: 5mm; /* 더 줄임 */
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12mm;
+    }
+    .pill{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: var(--rule-thin) solid #000;
+      border-radius: 999px;
+      padding: 2.8mm 8mm 2.6mm;
+      font-family: "HY경명조", "한양경명조", var(--font-serif); /* 한양경명조 */
+      font-size: 16pt;
+      font-weight: 700; /* 더 굵게 */
+      line-height: 1;
+      width: max-content;
+      letter-spacing: -0.05em; /* 자간 -5% */
+      transform: scaleX(0.95); /* 장평 95% */
+    }
+    .subject-big{
+      font-family: "HY견명조", "한양견명조", "Noto Sans KR", "Pretendard", var(--font-sans); /* 한양견명조 */
+      font-size: 50pt; /* 46~54pt 범위 */
+      font-weight: normal;
+      text-align: center;
+      line-height: 1.0;
+      letter-spacing: 0.02em; /* 글자 간격 최소화 */
+      transform: scaleX(0.98); /* 장평 98% - 살짝 눌린 느낌 */
+      position: relative;
+      left: -2mm; /* 세로 구분선 기준 중앙 미세 조정 */
+    }
+    .variant{
+      border: var(--rule-thin) solid #000;
+      border-radius: 3mm;
+      padding: 3mm 8mm 2.8mm;
+      font-family: var(--font-serif); /* 명조체 */
+      font-size: 18pt;
+      font-weight: 800; /* 더 굵게 */
+      justify-self: end;
+      letter-spacing: -0.05em; /* 자간 -5% */
+      transform: scaleX(0.95); /* 장평 95% */
+    }
+
+    .header-rule{
+      margin-top: 3mm; /* 더 줄임 - 구분선을 제목 쪽으로 더 올림 */
+      border: 0;
+      border-top: var(--rule-thick) solid #000;
+    }
+
+    /* =========================
+      TWO COLUMN BODY
+    ========================== */
+    .body{
+      margin-top: 0mm;
+      height: calc(100% - 64mm); /* 본문 영역 확장 - 세로 구분선을 페이지 번호까지 연장 */
+      display: grid;
+      grid-template-columns: 1fr var(--divider-w) 1fr;
+      column-gap: var(--col-gap);
+      position: relative;
+      padding-top: 0mm;
+    }
+    .divider{
+      background: #000;
+      height: 100%; /* 페이지 끝까지 */
+      margin-top: 0; /* 상단부터 시작 */
+      justify-self: center;
+      width: var(--divider-w);
+    }
+
+    .col{
+      padding-top: 4mm;
+      padding-left: 0; /* 좌측 패딩 제거 */
+      padding-right: 0; /* 우측 패딩 제거 */
+      font-size: 11.5pt; /* 신명중명조 11.5pt 재현 관행 */
+      line-height: 1.55; /* 줄간격 줄임 (155%) */
+      letter-spacing: -0.06em; /* 자간 더 좁힘 (-6%) */
+      transform: scaleX(0.94); /* 장평 더 좁힘 (94%) */
+    }
+    .col.right{
+      /* 첫 장 오른쪽은 비어 있음 */
+    }
+
+    /* =========================
+      LEFT CONTENT (문항 영역 샘플)
+    ========================== */
+    /* 독서 지문 제목: [1~3] 다음 글을 읽고... */
+    .range-instruction{
+      font-family: var(--font-sans);
+      font-size: 12pt; /* 본문보다 0.5pt 크게 */
+      font-weight: 600;
+      margin: 0 0 4mm;
+      padding: 0;
+      border: none;
+      letter-spacing: -0.05em;
+      transform: scaleX(0.95);
+      line-height: 1.4;
+      word-break: keep-all; /* 단어 단위 줄바꿈 */
+    }
+
+    /* 독서 지문 본문 (박스 안에) */
+    .passage{
+      font-family: var(--font-serif);
+      font-size: 11.5pt;
+      line-height: 1.5; /* 줄간격 줄임 (150%) */
+      letter-spacing: -0.06em; /* 자간 더 좁힘 (-6%) */
+      transform: scaleX(0.94); /* 장평 더 좁힘 (94%) */
+      margin-bottom: 8mm;
+      margin-left: 0; /* 좌측 마진 제거 */
+      margin-right: 0; /* 우측 마진 제거 */
+      border: var(--rule-thin) solid #000; /* 지문 박스 */
+      padding: 4mm 3mm 3.5mm; /* 좌우 여백 3mm - 가독성 확보 */
+      box-sizing: border-box;
+      width: 100%; /* 박스 너비 최대화 */
+      word-break: keep-all; /* 단어 단위 줄바꿈 */
+    }
+    .passage p{
+      margin: 0 0 3.5mm 0; /* 문단 간 간격 줄임 */
+      text-indent: 0; /* 들여쓰기 없음 */
+    }
+    .passage p:last-child{
+      margin-bottom: 0;
+    }
+
+    .topic-box{
+      border: var(--rule-thin) solid #000;
+      height: 14mm;
+      display: grid;
+      place-items: center;
+      margin: 0 0 7mm;
+      font-family: var(--font-serif);
+      font-size: 14pt;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      transform: scaleX(0.95);
+    }
+
+    .q{
+      margin: 6mm 0 9mm;
+    }
+    .q-title{
+      font-family: var(--font-serif);
+      font-size: 12pt; /* 본문보다 0.5pt 크게 */
+      font-weight: normal;
+      margin-bottom: 3.5mm;
+      letter-spacing: -0.05em;
+      transform: scaleX(0.95);
+      line-height: 1.4;
+      word-break: keep-all; /* 단어 단위 줄바꿈 */
+    }
+    .q-title .num{
+      font-family: var(--font-serif);
+      font-weight: normal;
+      margin-right: 2mm;
+    }
+    .q-prompt{
+      font-family: var(--font-serif);
+      font-size: 11.5pt;
+      line-height: 1.65;
+      margin-bottom: 3.5mm;
+      letter-spacing: -0.05em;
+      transform: scaleX(0.95);
+    }
+
+    .choices{
+      margin: 0;
+      padding-left: 0;
+      list-style: none;
+      display: grid;
+      row-gap: 2mm; /* 선지 간 간격 줄임 */
+    }
+    .choices li{
+      font-family: var(--font-serif);
+      font-size: 11.5pt;
+      line-height: 1.3; /* 선지 줄간격 더 빽빽하게 */
+      letter-spacing: -0.06em; /* 자간 더 좁힘 */
+      transform: scaleX(0.94); /* 장평 더 좁힘 */
+      display: flex;
+      align-items: flex-start;
+      word-break: keep-all; /* 단어 단위 줄바꿈 */
+    }
+    .choices li .choice-num{
+      font-family: "HY신명조", "한양신명조", var(--font-serif); /* 한양신명조 */
+      margin-right: 1.5mm;
+      flex-shrink: 0;
+    }
+
+    /* 표/그래프 자료 (독서 기술지문용) */
+    .data-table{
+      border: var(--rule-thin) solid #000;
+      margin: 5mm 0;
+      padding: 4mm;
+      font-family: var(--font-sans);
+      font-size: 11pt; /* 본문보다 0.5pt 작게 */
+      letter-spacing: -0.05em;
+      transform: scaleX(0.95);
+      line-height: 1.5;
+    }
+
+    .viewbox-wrap{
+      margin: 7mm 0 6mm; /* 문제와 보기 사이 간격 늘림 */
+      position: relative;
+    }
+    .viewbox-label{
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translate(-50%, -50%) scaleX(0.95);
+      padding: 0 0.5mm;
+      background: #fff;
+      z-index: 1;
+      font-family: var(--font-serif);
+      font-size: 11.5pt;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      white-space: nowrap;
+    }
+    .viewbox{
+      border: var(--rule-thin) solid #000;
+      height: 55mm;
+      padding: 5mm 5mm 4.5mm; /* 보기 박스 여백 줄임 */
+      box-sizing: border-box;
+      font-family: var(--font-serif);
+      font-size: 11.5pt;
+      line-height: 1.5; /* 줄간격 줄임 */
+      letter-spacing: -0.06em; /* 자간 더 좁힘 */
+      transform: scaleX(0.94); /* 장평 더 좁힘 */
+      word-break: keep-all; /* 단어 단위 줄바꿈 */
+    }
+
+    .viewbox.small{
+      height: 32mm;
+      font-size: 11.5pt;
+      padding: 4mm 4mm 3.5mm; /* small 보기도 여백 줄임 */
+    }
+
+    /* 보기 내부 텍스트 */
+    .viewbox p{
+      margin: 0;
+    }
+    .viewbox .klist{
+      margin-top: 2.5mm;
+      display: grid;
+      row-gap: 3.5mm;
+    }
+
+    /* =========================
+      FOOTER (1/20 대각 박스)
+    ========================== */
+    .footer-box{
+      position: absolute;
+      left: 50%;
+      bottom: 12mm;
+      transform: translateX(-50%);
+      width: 22mm;
+      height: 13mm;
+      border: var(--rule-thin) solid #000;
+      box-sizing: border-box;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      background: #fff;
+    }
+    .footer-box:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(to bottom right,
+          transparent calc(50% - 0.35mm),
+          #000 calc(50% - 0.35mm),
+          #000 calc(50% + 0.35mm),
+          transparent calc(50% + 0.35mm));
+      pointer-events:none;
+      opacity: 1;
+    }
+    .footer-box .a{
+      position:absolute;
+      left: 4.5mm;
+      top: 2.2mm;
+      font-size: 15pt;
+      font-weight: 600;
+      letter-spacing: -0.05em;
+      transform: scaleX(0.95);
+    }
+    .footer-box .b{
+      position:absolute;
+      right: 3.8mm;
+      bottom: 1.5mm;
+      font-size: 15pt;
+      font-weight: 600;
+      letter-spacing: -0.05em;
+      transform: scaleX(0.95);
+    }
+  </style>
+</head>
+
+<body>
+  <main class="paper" aria-label="Korean exam first page template">
+
+    <!-- 최상단: 시험명 중앙 + 우상단 쪽번호 -->
+    <section class="topline">
+      <div class="exam-title" id="examTitle"></div>
+      <div class="page-number-top" id="pageNoTop"></div>
+    </section>
+
+    <!-- 히어로: 제1교시 / 국어영역 / 홀수형 -->
+    <section class="hero" aria-label="header hero">
+      <div>
+        <span class="pill" id="sessionPill"></span>
+      </div>
+
+      <div class="subject-big" id="subjectBig"></div>
+
+      <div style="text-align:right;">
+        <span class="pill variant" id="variantPill"></span>
+      </div>
+    </section>
+
+    <hr class="header-rule" />
+
+    <!-- 본문 2단 -->
+    <section class="body" aria-label="two column body">
+      <div class="col left">
+        <!-- [1~3] 독서 지문 안내 -->
+        <div class="range-instruction">[1～3] 다음 글을 읽고 물음에 답하시오.</div>
+
+        <!-- 독서 지문 본문 -->
+        <div class="passage">
+          <p>현대 물리학에서 양자역학은 미시 세계를 설명하는 핵심 이론으로 자리 잡았다. 고전 물리학이 물체의 위치와 운동량을 동시에 정확히 측정할 수 있다고 가정한 반면, 양자역학에서는 하이젠베르크의 불확정성 원리에 따라 이 두 물리량을 동시에 정확히 알 수 없다는 근본적 한계가 존재한다.</p>
+
+          <p>양자역학의 또 다른 특징은 입자와 파동의 이중성이다. 전자와 같은 미시 입자는 상황에 따라 입자의 성질과 파동의 성질을 모두 나타낸다. 이중 슬릿 실험은 이러한 이중성을 극명하게 보여주는 고전적 실험이다. 전자를 하나씩 발사했을 때 스크린에는 간섭무늬가 나타나는데, 이는 전자가 파동처럼 행동했음을 의미한다.</p>
+
+          <p>그러나 관측이 개입하면 상황이 달라진다. 전자가 어느 슬릿을 통과하는지 관측하는 순간, 간섭무늬는 사라지고 입자의 패턴만 남는다. 이는 관측 행위 자체가 양자 상태에 영향을 미친다는 것을 보여준다. 이러한 현상은 양자역학의 코펜하겐 해석으로 설명되며, 관측 전까지 입자는 여러 상태의 중첩 상태에 있다가 관측 순간 하나의 상태로 '붕괴'한다는 개념이다.</p>
+        </div>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <!-- 오른쪽 컬럼: 지문 이어지거나 문항 시작 -->
+      <div class="col right">
+        <!-- 지문 계속 (필요시) -->
+        <div class="passage">
+          <p>양자 얽힘은 양자역학의 가장 신비로운 현상 중 하나다. 두 입자가 얽힌 상태에 있으면, 한 입자의 상태를 측정하는 순간 다른 입자의 상태가 즉각 결정된다. 이는 두 입자 사이의 거리와 무관하게 일어나며, 아인슈타인은 이를 '으스스한 원격 작용'이라 표현하며 불편해했다.</p>
+        </div>
+
+        <!-- 1번 문항 -->
+        <article class="q">
+          <div class="q-title"><span class="num">1.</span>윗글의 내용과 일치하지 않는 것은?</div>
+          <ul class="choices">
+            <li><span class="choice-num">①</span> 양자역학에서는 위치와 운동량을 동시에 정확히 측정할 수 없다.</li>
+            <li><span class="choice-num">②</span> 이중 슬릿 실험은 전자의 입자-파동 이중성을 보여준다.</li>
+            <li><span class="choice-num">③</span> 관측 행위는 양자 상태에 영향을 미치지 않는다.</li>
+            <li><span class="choice-num">④</span> 양자 얽힘은 거리와 무관하게 발생한다.</li>
+            <li><span class="choice-num">⑤</span> 코펜하겐 해석은 관측 전 중첩 상태를 가정한다.</li>
+          </ul>
+        </article>
+
+        <!-- 2번 문항 -->
+        <article class="q">
+          <div class="q-title"><span class="num">2.</span>윗글을 바탕으로 &lt;보기&gt;를 이해한 내용으로 적절한 것은? [3점]</div>
+
+          <div class="viewbox-wrap">
+            <div class="viewbox-label">&lt;보 기&gt;</div>
+            <div class="viewbox small">
+              <p>슈뢰딩거의 고양이 사고실험에서는 상자 안의 고양이가 관측 전까지 '살아있음'과 '죽어있음'의 중첩 상태에 있다고 가정한다.</p>
+            </div>
+          </div>
+
+          <ul class="choices">
+            <li><span class="choice-num">①</span> 고전 물리학으로 설명 가능한 현상이다.</li>
+            <li><span class="choice-num">②</span> 관측 전 고양이는 확정된 상태에 있다.</li>
+            <li><span class="choice-num">③</span> 코펜하겐 해석과 상충되는 사례다.</li>
+            <li><span class="choice-num">④</span> 관측 행위가 상태 결정에 영향을 준다.</li>
+            <li><span class="choice-num">⑤</span> 양자 얽힘 현상을 직접 보여준다.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 하단 1/20 박스 -->
+    <div class="footer-box" aria-label="page count box">
+      <span class="a" id="pageNoBottom"></span>
+      <span class="b" id="pageTotalBottom"></span>
+    </div>
+  </main>
+
+  <script>
+    // CONFIG 반영 (JS로 텍스트 세팅)
+    const root = getComputedStyle(document.documentElement);
+
+    const examTitle = root.getPropertyValue('--exam-title').trim().replace(/^"|"$/g,'');
+    const subjectBig = root.getPropertyValue('--subject-big').trim().replace(/^"|"$/g,'');
+    const sessionPill = root.getPropertyValue('--session-pill').trim().replace(/^"|"$/g,'');
+    const variantPill = root.getPropertyValue('--variant-pill').trim().replace(/^"|"$/g,'');
+    const pageNo = root.getPropertyValue('--page-no').trim().replace(/^"|"$/g,'');
+    const pageTotal = root.getPropertyValue('--page-total').trim().replace(/^"|"$/g,'');
+
+    document.getElementById('examTitle').textContent = examTitle;
+    document.getElementById('subjectBig').textContent = subjectBig;
+    document.getElementById('sessionPill').textContent = sessionPill;
+    document.getElementById('variantPill').textContent = variantPill;
+
+    document.getElementById('pageNoTop').textContent = pageNo;
+    document.getElementById('pageNoBottom').textContent = pageNo;
+    document.getElementById('pageTotalBottom').textContent = pageTotal;
+  </script>
+</body>
+</html>

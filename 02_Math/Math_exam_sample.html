@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CSAT Math Exam - Page 1 Template</title>
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    /* =========================
+      CONFIG (여기만 바꿔서 재사용)
+    ========================== */
+    :root{
+      --exam-title: "2027학년도 대학수학능력시험 모의평가 문제지";
+      --subject-big: "수학 영역";
+      --session-pill: "제 1 교시";
+      --variant-pill: "홀수형";
+      --page-no: "1";
+      --page-total: "20";
+
+      /* 8절지 (수능 전용 규격) */
+      --paper-w: 272mm;
+      --paper-h: 394mm;
+
+      /* 여백(대략) */
+      --pad-x: 15mm;
+      --pad-top: 18mm;
+      --pad-bottom: 15mm;
+
+      /* 2단 구성 */
+      --col-gap: 3mm; /* 칼럼 간격 최소화 - 세로 구분선에 밀착 */
+      --divider-w: 0.4mm; /* 세로 구분선 더 얇게 */
+
+      /* 선 두께 */
+      --rule-thick: 0.5mm; /* 헤더 하단 가로선 */
+      --rule-thin: 0.3mm;
+
+      /* 폰트 */
+      --font-sans: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+      --font-serif: "Batang", "BatangChe", "AppleMyungjo", "NanumMyeongjo", "Noto Serif KR", serif; /* 명조: 바탕체 우선 */
+      --font-title: "Batang", "BatangChe", "AppleMyungjo", "NanumMyeongjo", serif; /* 제목용 굵은 명조 */
+    }
+
+    /* =========================
+      PRINT
+    ========================== */
+    @page {
+      size: 272mm 394mm;
+      margin: 0;
+    }
+    @media print {
+      body { background: #fff; margin: 0; padding: 0; gap: 0; }
+      .paper {
+        box-shadow: none !important;
+        margin: 0 !important;
+        page-break-after: always;
+        page-break-inside: avoid;
+        break-after: page;
+        break-inside: avoid;
+      }
+      .paper:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      /* 배경색/이미지 강제 인쇄 (세로 구분선 등) */
+      .divider,
+      .footer-box:before {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+
+    /* =========================
+      BASE
+    ========================== */
+    html, body {
+      min-height: 100%;
+      background: #f3f3f3;
+    }
+    body{
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16mm;
+      padding: 10mm 0;
+      font-family: var(--font-serif);
+      color: #000;
+    }
+
+    .paper{
+      width: var(--paper-w);
+      height: var(--paper-h);
+      background: #fff;
+      box-sizing: border-box;
+      padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,.12);
+      overflow: hidden;
+    }
+
+    /* =========================
+      HEADER (상단 타이틀)
+    ========================== */
+    /* 최상단: 시험명 + 우상단 쪽번호 */
+    .topline{
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+      margin-bottom: 4mm;
+    }
+    .exam-title{
+      font-family: "SM디나루", "신명디나루", "Noto Sans KR", "Pretendard", var(--font-sans); /* 신명디나루 */
+      font-size: 19pt; /* 18~20pt 범위 */
+      font-weight: 550; /* 500~600 중간 */
+      text-align: center;
+      line-height: 1.1;
+      letter-spacing: -0.03em; /* -0.02~-0.04em 범위 */
+      white-space: nowrap;
+      transform: translateX(16mm) scaleX(0.98); /* 장평 98% */
+    }
+    .page-number-top{
+      font-family: var(--font-serif); /* 명조체 */
+      font-size: 28pt;
+      font-weight: 800; /* 더 굵게 */
+      justify-self: end;
+      letter-spacing: -0.02em;
+      transform: scaleX(0.95); /* 장평 95% */
+    }
+
+    /* 히어로 영역: 제1교시 / 수학영역 / 홀수형 */
+    .hero{
+      margin-top: 5mm; /* 더 줄임 */
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12mm;
+    }
+    .pill{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: var(--rule-thin) solid #000;
+      border-radius: 999px;
+      padding: 2.8mm 8mm 2.6mm;
+      font-family: "HY경명조", "한양경명조", var(--font-serif); /* 한양경명조 */
+      font-size: 16pt;
+      font-weight: 700; /* 더 굵게 */
+      line-height: 1;
+      width: max-content;
+      letter-spacing: -0.05em; /* 자간 -5% */
+      transform: scaleX(0.95); /* 장평 95% */
+    }
+    .subject-big{
+      font-family: "HY견명조", "한양견명조", "Noto Sans KR", "Pretendard", var(--font-sans); /* 한양견명조 */
+      font-size: 50pt; /* 46~54pt 범위 */
+      font-weight: normal;
+      text-align: center;
+      line-height: 1.0;
+      letter-spacing: 0.02em; /* 글자 간격 최소화 */
+      transform: scaleX(0.98); /* 장평 98% - 살짝 눌린 느낌 */
+      position: relative;
+      left: -2mm; /* 세로 구분선 기준 중앙 미세 조정 */
+    }
+    .variant{
+      border: var(--rule-thin) solid #000;
+      border-radius: 3mm;
+      padding: 3mm 8mm 2.8mm;
+      font-family: var(--font-serif); /* 명조체 */
+      font-size: 18pt;
+      font-weight: 800; /* 더 굵게 */
+      justify-self: end;
+      letter-spacing: -0.05em; /* 자간 -5% */
+      transform: scaleX(0.95); /* 장평 95% */
+    }
+
+    .header-rule{
+      margin-top: 3mm; /* 더 줄임 - 구분선을 제목 쪽으로 더 올림 */
+      border: 0;
+      border-top: var(--rule-thick) solid #000;
+    }
+
+    /* =========================
+      TWO COLUMN BODY
+    ========================== */
+    .body{
+      margin-top: 0mm;
+      height: calc(100% - 64mm); /* 본문 영역 확장 - 세로 구분선을 페이지 번호까지 연장 */
+      display: grid;
+      grid-template-columns: 1fr var(--divider-w) 1fr;
+      column-gap: var(--col-gap);
+      position: relative;
+      padding-top: 0mm;
+    }
+    .divider{
+      background: #000;
+      height: 100%; /* 페이지 끝까지 */
+      margin-top: 0; /* 상단부터 시작 */
+      justify-self: center;
+      width: var(--divider-w);
+    }
+
+    .col{
+      padding-top: 4mm;
+      padding-left: 0; /* 좌측 패딩 제거 */
+      padding-right: 0; /* 우측 패딩 제거 */
+      font-size: 11.5pt; /* 신명중명조 11.5pt 재현 관행 */
+      line-height: 1.55; /* 줄간격 줄임 (155%) */
+      letter-spacing: -0.06em; /* 자간 더 좁힘 (-6%) */
+      transform: scaleX(0.94); /* 장평 더 좁힘 (94%) */
+    }
+    .col.right{
+      /* 첫 장 오른쪽은 비어 있음 */
+    }
+
+    /* =========================
+      LEFT CONTENT (문항 영역 샘플)
+    ========================== */
+    /* 독서 지문 제목: [1~3] 다음 글을 읽고... */
+    .range-instruction{
+      font-family: var(--font-sans);
+      font-size: 12pt; /* 본문보다 0.5pt 크게 */
+      font-weight: 600;
+      margin: 0 0 4mm;
+      padding: 0;
+      border: none;
+      letter-spacing: -0.05em;
+      transform: scaleX(0.95);
+      line-height: 1.4;
+      word-break: keep-all; /* 단어 단위 줄바꿈 */
+    }
+
+    /* 독서 지문 본문 (박스 안에) */
+    .passage{
+      font-family: var(--font-serif);
+      font-size: 11.5pt;
+      line-height: 1.5; /* 줄간격 줄임 (150%) */
+      letter-spacing: -0.06em; /* 자간 더 좁힘 (-6%) */
+      transform: scaleX(0.94); /* 장평 더 좁힘 (94%) */
+      margin-bottom: 8mm;
+      margin-left: 0; /* 좌측 마진 제거 */
+      margin-right: 0; /* 우측 마진 제거 */
+      border: var(--rule-thin) solid #000; /* 지문 박스 */
+      padding: 4mm 3mm 3.5mm; /* 좌우 여백 3mm - 가독성 확보 */
+      box-sizing: border-box;
+      width: 100%; /* 박스 너비 최대화 */
+      word-break: keep-all; /* 단어 단위 줄바꿈 */
+    }
+    .passage p{
+      margin: 0 0 3.5mm 0; /* 문단 간 간격 줄임 */
+      text-indent: 0; /* 들여쓰기 없음 */
+    }
+    .passage p:last-child{
+      margin-bottom: 0;
+    }
+
+    .topic-box{
+      border: var(--rule-thin) solid #000;
+      height: 14mm;
+      display: grid;
+      place-items: center;
+      margin: 0 0 7mm;
+      font-family: var(--font-serif);
+      font-size: 14pt;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      transform: scaleX(0.95);
+    }
+
+    .q{
+      margin: 6mm 0 9mm;
+    }
+    .q-title{
+      font-family: var(--font-serif);
+      font-size: 12pt; /* 본문보다 0.5pt 크게 */
+      font-weight: normal;
+      margin-bottom: 3.5mm;
+      letter-spacing: -0.05em;
+      transform: scaleX(0.95);
+      line-height: 1.4;
+      word-break: keep-all; /* 단어 단위 줄바꿈 */
+    }
+    .q-title .num{
+      font-family: var(--font-serif);
+      font-weight: normal;
+      margin-right: 2mm;
+    }
+    .q-prompt{
+      font-family: var(--font-serif);
+      font-size: 11.5pt;
+      line-height: 1.65;
+      margin-bottom: 3.5mm;
+      letter-spacing: -0.05em;
+      transform: scaleX(0.95);
+    }
+
+    .choices{
+      margin: 0;
+      padding-left: 0;
+      list-style: none;
+      display: grid;
+      row-gap: 2mm; /* 선지 간 간격 줄임 */
+    }
+    .choices li{
+      font-family: var(--font-serif);
+      font-size: 11.5pt;
+      line-height: 1.3; /* 선지 줄간격 더 빽빽하게 */
+      letter-spacing: -0.06em; /* 자간 더 좁힘 */
+      transform: scaleX(0.94); /* 장평 더 좁힘 */
+      display: flex;
+      align-items: flex-start;
+      word-break: keep-all; /* 단어 단위 줄바꿈 */
+    }
+    .choices li .choice-num{
+      font-family: "HY신명조", "한양신명조", var(--font-serif); /* 한양신명조 */
+      margin-right: 1.5mm;
+      flex-shrink: 0;
+    }
+
+    /* 표/그래프 자료 (독서 기술지문용) */
+    .data-table{
+      border: var(--rule-thin) solid #000;
+      margin: 5mm 0;
+      padding: 4mm;
+      font-family: var(--font-sans);
+      font-size: 11pt; /* 본문보다 0.5pt 작게 */
+      letter-spacing: -0.05em;
+      transform: scaleX(0.95);
+      line-height: 1.5;
+    }
+
+    .viewbox-wrap{
+      margin: 7mm 0 6mm; /* 문제와 보기 사이 간격 늘림 */
+      position: relative;
+    }
+    .viewbox-label{
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translate(-50%, -50%) scaleX(0.95);
+      padding: 0 0.5mm;
+      background: #fff;
+      z-index: 1;
+      font-family: var(--font-serif);
+      font-size: 11.5pt;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      white-space: nowrap;
+    }
+    .viewbox{
+      border: var(--rule-thin) solid #000;
+      padding: 5mm 5mm 4.5mm; /* 보기 박스 여백 줄임 */
+      box-sizing: border-box;
+      font-family: var(--font-serif);
+      font-size: 11.5pt;
+      line-height: 1.5; /* 줄간격 줄임 */
+      letter-spacing: -0.06em; /* 자간 더 좁힘 */
+      transform: scaleX(0.94); /* 장평 더 좁힘 */
+      word-break: keep-all; /* 단어 단위 줄바꿈 */
+    }
+
+    .viewbox.small{
+      height: 32mm;
+      font-size: 11.5pt;
+      padding: 4mm 4mm 3.5mm; /* small 보기도 여백 줄임 */
+    }
+
+    /* 보기 내부 텍스트 */
+    .viewbox p{
+      margin: 0;
+    }
+    .viewbox .klist{
+      margin-top: 2.5mm;
+      display: grid;
+      row-gap: 3.5mm;
+    }
+
+    /* =========================
+      FOOTER (1/20 대각 박스)
+    ========================== */
+    .footer-box{
+      position: absolute;
+      left: 50%;
+      bottom: 12mm;
+      transform: translateX(-50%);
+      width: 22mm;
+      height: 13mm;
+      border: var(--rule-thin) solid #000;
+      box-sizing: border-box;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      background: #fff;
+    }
+    .footer-box:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(to bottom right,
+          transparent calc(50% - 0.35mm),
+          #000 calc(50% - 0.35mm),
+          #000 calc(50% + 0.35mm),
+          transparent calc(50% + 0.35mm));
+      pointer-events:none;
+      opacity: 1;
+    }
+    .footer-box .a{
+      position:absolute;
+      left: 4.5mm;
+      top: 2.2mm;
+      font-size: 15pt;
+      font-weight: 600;
+      letter-spacing: -0.05em;
+      transform: scaleX(0.95);
+    }
+    .footer-box .b{
+      position:absolute;
+      right: 3.8mm;
+      bottom: 1.5mm;
+      font-size: 15pt;
+      font-weight: 600;
+      letter-spacing: -0.05em;
+      transform: scaleX(0.95);
+    }
+    /* =========================
+      해설 페이지 전용
+    ========================== */
+    .sol-header{
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: 16pt;
+      font-weight: 700;
+      margin-bottom: 5mm;
+      padding-bottom: 3mm;
+      border-bottom: var(--rule-thick) solid #000;
+    }
+    .sol-section{
+      font-family: var(--font-sans);
+      font-size: 10.5pt;
+      font-weight: 700;
+      margin: 4mm 0 2mm;
+      padding-left: 1mm;
+    }
+    .sol-text{
+      font-family: var(--font-serif);
+      font-size: 10pt;
+      line-height: 1.55;
+      margin: 1.5mm 0;
+      word-break: keep-all;
+    }
+    .sol-box{
+      border: var(--rule-thin) solid #000;
+      padding: 3mm 3.5mm;
+      margin: 2.5mm 0;
+      font-size: 10pt;
+      line-height: 1.5;
+    }
+    .sol-answer{
+      border: 1.5px solid #000;
+      padding: 3mm 4mm;
+      margin: 4mm 0 2mm;
+      font-family: var(--font-sans);
+      font-size: 11pt;
+      font-weight: 700;
+      text-align: center;
+    }
+    .sol-list{
+      margin: 1.5mm 0 1.5mm 4mm;
+      padding-left: 3mm;
+      font-size: 10pt;
+      line-height: 1.5;
+    }
+    .sol-list li{
+      margin: 1mm 0;
+    }
+    .sol-table{
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2.5mm 0;
+      font-size: 9pt;
+    }
+    .sol-table th, .sol-table td{
+      border: var(--rule-thin) solid #000;
+      padding: 1.5mm 2mm;
+      text-align: center;
+    }
+    .sol-table th{
+      font-weight: 700;
+      background: #f5f5f5;
+    }
+    .sol-math{
+      margin: 2mm 0;
+      text-align: center;
+    }
+    /* 해설 페이지 body 높이 (헤더가 작으므로 별도 계산) */
+    .paper-sol .body{
+      height: calc(100% - 22mm);
+    }
+  </style>
+</head>
+
+<body>
+  <main class="paper" aria-label="Math exam first page template">
+
+    <!-- 최상단: 시험명 중앙 + 우상단 쪽번호 -->
+    <section class="topline">
+      <div class="exam-title" id="examTitle"></div>
+      <div class="page-number-top" id="pageNoTop"></div>
+    </section>
+
+    <!-- 히어로: 제1교시 / 국어영역 / 홀수형 -->
+    <section class="hero" aria-label="header hero">
+      <div>
+        <span class="pill" id="sessionPill"></span>
+      </div>
+
+      <div class="subject-big" id="subjectBig"></div>
+
+      <div style="text-align:right;">
+        <span class="pill variant" id="variantPill"></span>
+      </div>
+    </section>
+
+    <hr class="header-rule" />
+
+    <!-- 본문 2단 -->
+    <section class="body" aria-label="two column body">
+      <div class="col left">
+        <!-- 문제 1 -->
+        <article class="q">
+          <div class="q-title"><span class="num">[문제 1]</span></div>
+
+          <div class="q-prompt">
+            곡선 \(y=\log_3(x+5)\) 위의 점 \(A(a, b)\)와 곡선 \(y=3^{x-1}+1\) 위의 점 \(B\)가 제1사분면에 있다.
+            점 \(A\)를 직선 \(y=x\)에 대하여 대칭이동한 점이 직선 \(OB\) 위에 있고,
+            선분 \(AB\)의 중점의 좌표가 \(\left(\dfrac{5}{2},\, 2\right)\)일 때, \(a+b\)의 값을 구하시오.
+            (단, \(O\)는 원점이다.)
+          </div>
+        </article>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <!-- 오른쪽 컬럼 -->
+      <div class="col right">
+        <!-- 문제 2 -->
+        <article class="q">
+          <div class="q-title"><span class="num">[문제 2]</span></div>
+
+          <div class="q-prompt">
+            곡선 \(y=\log_4(x+2)\) 위의 점 \(A(a, b)\)와 곡선 \(y=2^{x-1}\) 위의 점 \(B\)가 제1사분면에 있다.
+            점 \(A\)를 직선 \(y=x\)에 대하여 대칭이동한 점이 직선 \(OB\) 위에 있고,
+            선분 \(AB\)를 \(2:1\)로 내분하는 점의 좌표가 \(\left(\dfrac{10}{3},\, \dfrac{17}{3}\right)\)일 때,
+            \(10a+b\)의 값을 구하시오.
+            (단, \(O\)는 원점이다.)
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 저작권 표시 -->
+    <div style="position: absolute; right: var(--pad-x); bottom: 14mm; font-size: 9pt; color: #1a6dcc; font-family: var(--font-sans);">
+      본 문제의 저작권은 SN고요의숲 독학재수학원에 있습니다
+    </div>
+
+    <!-- 하단 1/20 박스 -->
+    <div class="footer-box" aria-label="page count box">
+      <span class="a" id="pageNoBottom"></span>
+      <span class="b" id="pageTotalBottom"></span>
+    </div>
+  </main>
+
+  <!-- ========== 2페이지: 문제 3, 4 ========== -->
+  <main class="paper" aria-label="Math exam second page">
+
+    <!-- 최상단: 시험명 중앙 + 우상단 쪽번호 -->
+    <section class="topline">
+      <div class="exam-title">2027학년도 대학수학능력시험 모의평가 문제지</div>
+      <div class="page-number-top">2</div>
+    </section>
+
+    <!-- 히어로: 제1교시 / 수학영역 / 홀수형 -->
+    <section class="hero" aria-label="header hero">
+      <div>
+        <span class="pill">제 1 교시</span>
+      </div>
+
+      <div class="subject-big">수학 영역</div>
+
+      <div style="text-align:right;">
+        <span class="pill variant">홀수형</span>
+      </div>
+    </section>
+
+    <hr class="header-rule" />
+
+    <!-- 본문 2단 -->
+    <section class="body" aria-label="two column body">
+      <div class="col left">
+        <!-- 문제 3 (수정안 A) -->
+        <article class="q">
+          <div class="q-title"><span class="num">[문제 3 - 수정안 A]</span></div>
+
+          <div class="q-prompt">
+            두 상수 \(a, b\) (\(a, b\)는 자연수)에 대하여 함수 \(f(x)=\log_2(x-a)+b\)와 그 역함수 \(g(x)\)가 있다.
+            직선 \(y=-x+k\) (\(k\)는 상수)가 두 곡선 \(y=f(x)\), \(y=g(x)\)와 만나는 점을 각각 \(A, B\)라 하자.
+          </div>
+
+          <div class="q-prompt">
+            선분 \(AB\)를 \(AP:PB=1:2\)로 내분하는 점의 좌표가 \(\left(\dfrac{14}{3},\, \dfrac{10}{3}\right)\)이고,
+            두 함수 \(y=f(x)\), \(y=g(x)\)의 점근선의 교점이 삼각형 \(OAB\)의 <b>외부</b>에 있을 때
+            (즉, 삼각형 \(OAB\)의 <b>내부에도 변 위에도</b> 있지 않다),
+            \(a^2+b^2\)의 값을 구하시오. (단, \(O\)는 원점이다.)
+          </div>
+        </article>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <!-- 오른쪽 컬럼 -->
+      <div class="col right">
+        <!-- 문제 4 -->
+        <article class="q">
+          <div class="q-title"><span class="num">[문제 4]</span></div>
+
+          <div class="q-prompt">
+            두 정수 \(a, b\)에 대하여 함수 \(f(x)=a \cdot 2^{x-1}+b\)의 역함수를 \(g(x)\)라 하자.
+            함수 \(y=f(x)\)의 그래프 위의 점 \(A\)와 함수 \(y=g(x)\)의 그래프 위의 점 \(B\)가 직선 \(y=x\)에 대하여 대칭이다.
+          </div>
+
+          <div class="q-prompt">
+            선분 \(AB\)를 \(AP:PB=1:3\)으로 내분하는 점의 좌표가 \(\left(\dfrac{3}{2},\, \dfrac{5}{2}\right)\)이고,
+            두 함수 \(y=f(x)\), \(y=g(x)\)의 점근선의 교점 \(C\)에 대하여 선분 \(OC\)의 길이가 \(5\sqrt{2}\)일 때,
+            \(a+b\)의 값을 구하시오. (단, \(O\)는 원점이고 \(b>0\)이다.)
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 저작권 표시 -->
+    <div style="position: absolute; right: var(--pad-x); bottom: 14mm; font-size: 9pt; color: #1a6dcc; font-family: var(--font-sans);">
+      본 문제의 저작권은 SN고요의숲 독학재수학원에 있습니다
+    </div>
+
+    <!-- 하단 2/20 박스 -->
+    <div class="footer-box" aria-label="page count box">
+      <span class="a">2</span>
+      <span class="b">20</span>
+    </div>
+  </main>
+
+  <!-- ========== 3페이지: 해설 문제 1, 2 ========== -->
+  <main class="paper paper-sol" aria-label="Solution page 1-2">
+    <div class="sol-header">해 설</div>
+
+    <section class="body" aria-label="two column body">
+      <!-- 왼쪽: 문제 1 해설 -->
+      <div class="col left" style="overflow: hidden;">
+        <div class="sol-section">[문제 1] 해설 — \(a+b\)의 값</div>
+
+        <div class="sol-section">1) 중점 조건</div>
+        <p class="sol-text">
+          중점을 \(M\left(\frac{5}{2},2\right)\)라 하면
+        </p>
+        <div class="sol-math">\[a+x_B=5,\quad b+y_B=4\]</div>
+        <p class="sol-text">따라서 \(x_B=5-a\), \(y_B=4-b\).</p>
+
+        <div class="sol-section">2) \(B\)가 곡선 위의 점</div>
+        <p class="sol-text">\(B\)는 \(y=3^{x-1}+1\) 위의 점이므로</p>
+        <div class="sol-math">\[4-b=3^{(5-a)-1}+1=3^{4-a}+1\]</div>
+        <p class="sol-text">따라서 \(b=3-3^{4-a}\).</p>
+
+        <div class="sol-section">3) \(A\)가 곡선 위의 점</div>
+        <p class="sol-text">\(A\)는 \(y=\log_3(x+5)\) 위이므로 \(b=\log_3(a+5)\).</p>
+        <div class="sol-math">\[\log_3(a+5)=3-3^{4-a}\]</div>
+
+        <div class="sol-section">4) \(a=4\) 대입</div>
+        <div class="sol-box">
+          <p class="sol-text" style="margin:0;">\(b=\log_3(9)=2\)</p>
+          <p class="sol-text" style="margin:2mm 0 0;">\(b=3-3^0=2\) — 일치!</p>
+          <p class="sol-text" style="margin:2mm 0 0;">따라서 \(A=(4,2)\), \(B=(1,2)\).</p>
+        </div>
+
+        <div class="sol-section">5) 대칭 조건 확인</div>
+        <p class="sol-text">
+          \(A\)를 \(y=x\)에 대칭이동하면 \(A'=(b,a)=(2,4)\).
+          직선 \(OB\)는 \(O(0,0)\), \(B(1,2)\)를 지나 기울기 \(2\).
+          \(\frac{4}{2}=2\)이므로 \(A'\)는 직선 \(OB\) 위에 있다.
+        </p>
+
+        <div class="sol-answer">정답: \(a+b=4+2=6\)</div>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <!-- 오른쪽: 문제 2 해설 -->
+      <div class="col right" style="overflow: hidden;">
+        <div class="sol-section">[문제 2] 해설 — \(10a+b\)의 값</div>
+
+        <div class="sol-section">1) 내분점 조건</div>
+        <p class="sol-text">\(AP:PB=2:1\)이므로</p>
+        <div class="sol-math">\[P=\left(\frac{a+2x_B}{3},\,\frac{b+2y_B}{3}\right)=\left(\frac{10}{3},\,\frac{17}{3}\right)\]</div>
+        <p class="sol-text">따라서 \(x_B=\frac{10-a}{2}\), \(y_B=\frac{17-b}{2}\).</p>
+
+        <div class="sol-section">2) 곡선 조건</div>
+        <p class="sol-text">\(A\): \(b=\log_4(a+2)\). \(B\): \(y_B=2^{x_B-1}\).</p>
+
+        <div class="sol-section">3) 대칭 조건</div>
+        <p class="sol-text">\(A'=(b,a)\)가 직선 \(OB\) 위이므로</p>
+        <div class="sol-math">\[a\cdot x_B=b\cdot y_B\]</div>
+        <p class="sol-text">대입하면 \(a(10-a)=b(17-b)\).</p>
+
+        <div class="sol-section">4) \(a=2\) 대입</div>
+        <div class="sol-box">
+          <p class="sol-text" style="margin:0;">\(b=\log_4(4)=1\)</p>
+          <p class="sol-text" style="margin:2mm 0 0;">\(x_B=4\), \(y_B=8\)</p>
+          <p class="sol-text" style="margin:2mm 0 0;">\(2^{4-1}=8=y_B\) — 성립!</p>
+        </div>
+
+        <div class="sol-section">5) 대칭 조건 확인</div>
+        <p class="sol-text">
+          \(A'=(1,2)\). 직선 \(OB\): \(B(4,8)\)을 지나 기울기 \(2\).
+          \((1,2)\)는 직선 위에 있다.
+        </p>
+
+        <div class="sol-answer">정답: \(10a+b=10\times 2+1=21\)</div>
+      </div>
+    </section>
+
+    <!-- 저작권 표시 -->
+    <div style="position: absolute; right: var(--pad-x); bottom: 14mm; font-size: 9pt; color: #1a6dcc; font-family: var(--font-sans);">
+      본 문제의 저작권은 SN고요의숲 독학재수학원에 있습니다
+    </div>
+
+    <div class="footer-box" aria-label="page count box">
+      <span class="a">3</span>
+      <span class="b">20</span>
+    </div>
+  </main>
+
+  <!-- ========== 4페이지: 해설 문제 3, 4 ========== -->
+  <main class="paper paper-sol" aria-label="Solution page 3-4">
+    <div class="sol-header">해 설</div>
+
+    <section class="body" aria-label="two column body">
+      <!-- 왼쪽: 문제 3 해설 -->
+      <div class="col left" style="overflow: hidden;">
+        <div class="sol-section">[문제 3 - 수정안 A] 해설 — \(a^2+b^2\)의 값</div>
+
+        <div class="sol-section">1) 대칭 구조</div>
+        <p class="sol-text">
+          \(g\)는 \(f\)의 역함수이므로 두 그래프는 \(y=x\)에 대해 대칭.
+          직선 \(y=-x+k\)도 \(y=x\) 대칭이므로 교점도 대칭:
+        </p>
+        <div class="sol-math">\[A=(\alpha,\beta),\quad B=(\beta,\alpha)\]</div>
+
+        <div class="sol-section">2) 내분점 조건</div>
+        <p class="sol-text">\(AP:PB=1:2\)이므로</p>
+        <div class="sol-math">\[P=\left(\frac{2\alpha+\beta}{3},\,\frac{2\beta+\alpha}{3}\right)=\left(\frac{14}{3},\,\frac{10}{3}\right)\]</div>
+        <div class="sol-box">
+          <p class="sol-text" style="margin:0;">\(2\alpha+\beta=14\), \(2\beta+\alpha=10\)</p>
+          <p class="sol-text" style="margin:2mm 0 0;">풀면 \(\alpha=6\), \(\beta=2\)</p>
+          <p class="sol-text" style="margin:2mm 0 0;">따라서 \(A=(6,2)\), \(B=(2,6)\).</p>
+        </div>
+
+        <div class="sol-section">3) \(a,b\) 후보</div>
+        <p class="sol-text">\(A\)가 \(f(x)=\log_2(x-a)+b\) 위이므로</p>
+        <div class="sol-math">\[2=\log_2(6-a)+b\]</div>
+        <p class="sol-text">\(6-a\)가 \(2\)의 거듭제곱일 때:</p>
+        <ul class="sol-list">
+          <li>\(6-a=1 \Rightarrow (a,b)=(5,2)\)</li>
+          <li>\(6-a=2 \Rightarrow (a,b)=(4,1)\)</li>
+          <li>\(6-a=4 \Rightarrow b=0\) (자연수 아님, 제외)</li>
+        </ul>
+
+        <div class="sol-section">4) 점근선 교점</div>
+        <p class="sol-text">\(f\)의 점근선: \(x=a\). 역함수 \(g\)의 점근선: \(y=a\).</p>
+        <div class="sol-math">\[\text{교점}=(a,a)\]</div>
+
+        <div class="sol-section">5) 외부 조건으로 판별</div>
+        <p class="sol-text">변 \(AB\): \(x+y=8\). 점 \((a,a)\)가 변 위이면 \(a=4\).</p>
+        <p class="sol-text">조건은 "외부(내부에도 변 위에도 아님)"이므로 \(a=4\) 탈락.</p>
+        <p class="sol-text">따라서 \((a,b)=(5,2)\)만 남음.</p>
+
+        <div class="sol-answer">정답: \(a^2+b^2=25+4=29\)</div>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <!-- 오른쪽: 문제 4 해설 -->
+      <div class="col right" style="overflow: hidden;">
+        <div class="sol-section">[문제 4] 해설 — \(a+b\)의 값</div>
+
+        <div class="sol-section">1) 대칭 구조</div>
+        <p class="sol-text">\(A\)와 \(B\)가 \(y=x\) 대칭이므로</p>
+        <div class="sol-math">\[A=(\alpha,\beta),\quad B=(\beta,\alpha)\]</div>
+
+        <div class="sol-section">2) 내분점 조건</div>
+        <p class="sol-text">\(AP:PB=1:3\)이므로</p>
+        <div class="sol-math">\[P=\left(\frac{3\alpha+\beta}{4},\,\frac{3\beta+\alpha}{4}\right)=\left(\frac{3}{2},\,\frac{5}{2}\right)\]</div>
+        <div class="sol-box">
+          <p class="sol-text" style="margin:0;">\(3\alpha+\beta=6\), \(3\beta+\alpha=10\)</p>
+          <p class="sol-text" style="margin:2mm 0 0;">풀면 \(\alpha=1\), \(\beta=3\)</p>
+          <p class="sol-text" style="margin:2mm 0 0;">따라서 \(A=(1,3)\), \(B=(3,1)\).</p>
+        </div>
+
+        <div class="sol-section">3) 점근선 교점 \(C\)</div>
+        <p class="sol-text">\(f(x)=a\cdot 2^{x-1}+b\)의 점근선: \(y=b\).</p>
+        <p class="sol-text">역함수 \(g\)의 점근선: \(x=b\).</p>
+        <div class="sol-math">\[C=(b,b)\]</div>
+        <p class="sol-text">\(OC=5\sqrt{2}\)이므로</p>
+        <div class="sol-math">\[\sqrt{b^2+b^2}=5\sqrt{2} \;\Rightarrow\; b=5\]</div>
+
+        <div class="sol-section">4) \(a+b\) 계산</div>
+        <p class="sol-text">\(A=(1,3)\)이 \(y=f(x)\) 위이므로</p>
+        <div class="sol-math">\[3=f(1)=a\cdot 2^{0}+b=a+b\]</div>
+
+        <div class="sol-answer">정답: \(a+b=3\)</div>
+
+        <p class="sol-text" style="margin-top:4mm; font-size:9pt; color:#555;">
+          ※ \(a=-2\), \(b=5\). \(a\)가 음수여도 \(f\)는 단조감소 일대일함수이므로 역함수 존재.
+        </p>
+      </div>
+    </section>
+
+    <!-- 저작권 표시 -->
+    <div style="position: absolute; right: var(--pad-x); bottom: 14mm; font-size: 9pt; color: #1a6dcc; font-family: var(--font-sans);">
+      본 문제의 저작권은 SN고요의숲 독학재수학원에 있습니다
+    </div>
+
+    <div class="footer-box" aria-label="page count box">
+      <span class="a">4</span>
+      <span class="b">20</span>
+    </div>
+  </main>
+
+  <script>
+    // CONFIG 반영 (JS로 텍스트 세팅)
+    const root = getComputedStyle(document.documentElement);
+
+    const examTitle = root.getPropertyValue('--exam-title').trim().replace(/^"|"$/g,'');
+    const subjectBig = root.getPropertyValue('--subject-big').trim().replace(/^"|"$/g,'');
+    const sessionPill = root.getPropertyValue('--session-pill').trim().replace(/^"|"$/g,'');
+    const variantPill = root.getPropertyValue('--variant-pill').trim().replace(/^"|"$/g,'');
+    const pageNo = root.getPropertyValue('--page-no').trim().replace(/^"|"$/g,'');
+    const pageTotal = root.getPropertyValue('--page-total').trim().replace(/^"|"$/g,'');
+
+    document.getElementById('examTitle').textContent = examTitle;
+    document.getElementById('subjectBig').textContent = subjectBig;
+    document.getElementById('sessionPill').textContent = sessionPill;
+    document.getElementById('variantPill').textContent = variantPill;
+
+    document.getElementById('pageNoTop').textContent = pageNo;
+    document.getElementById('pageNoBottom').textContent = pageNo;
+    document.getElementById('pageTotalBottom').textContent = pageTotal;
+
+    // KaTeX auto-render
+    document.addEventListener("DOMContentLoaded", function () {
+      renderMathInElement(document.body, {
+        delimiters: [
+          {left: "$$", right: "$$", display: true},
+          {left: "\\[", right: "\\]", display: true},
+          {left: "$", right: "$", display: false},
+          {left: "\\(", right: "\\)", display: false},
+        ],
+        throwOnError: false
+      });
+    });
+  </script>
+</body>
+</html>
